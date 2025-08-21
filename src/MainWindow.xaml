@@ -1,0 +1,119 @@
+﻿<Window x:Class="XiaoQiaoWealthJourney.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:XiaoQiaoWealthJourney"
+        xmlns:views="clr-namespace:XiaoQiaoWealthJourney.Views"
+        mc:Ignorable="d"
+        Title="旺仔小乔的刷子之旅" Height="600" Width="800"
+        KeyDown="Window_KeyDown"
+        KeyUp="Window_KeyUp">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 游戏信息面板 -->
+        <Grid Grid.Row="0" Background="#FFE0E0E0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="10,5">
+                <TextBlock Text="关卡: " FontWeight="Bold"/>
+                <TextBlock x:Name="LevelText" Text="1"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10,5">
+                <TextBlock Text="子: " FontWeight="Bold"/>
+                <TextBlock x:Name="ScoreText" Text="0"/>
+                <TextBlock Text=" / " Margin="5,0"/>
+                <TextBlock x:Name="TargetScoreText" Text="100"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,5">
+                <TextBlock Text="生命: " FontWeight="Bold"/>
+                <TextBlock x:Name="LivesText" Text="3"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="10,5">
+                <TextBlock Text="时间: " FontWeight="Bold"/>
+                <TextBlock x:Name="TimeText" Text="60"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 游戏画布 -->
+        <Grid Grid.Row="1">
+            <views:GameCanvas x:Name="GameCanvas"/>
+
+            <!-- 主菜单界面 -->
+            <Grid x:Name="MainMenuPanel" Background="#C0FFFFFF">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="旺仔小乔的刷子之旅" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    <Button Content="开始游戏" Width="150" Height="40" Margin="0,10" Click="StartButton_Click"/>
+                    <Button Content="游戏规则" Width="150" Height="40" Margin="0,10" Click="RulesButton_Click"/>
+                    <Button Content="退出" Width="150" Height="40" Margin="0,10" Click="ExitButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 游戏规则界面 -->
+            <Grid x:Name="RulesPanel" Background="#C0FFFFFF" Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="600" Margin="20">
+                    <TextBlock Text="游戏规则" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock TextWrapping="Wrap" Margin="0,5">
+                        • 使用方向键控制旺仔小乔在屏幕上移动<LineBreak/>
+                        • 收集不同面额的钱币来获得"子"作为分数<LineBreak/>
+                        • 5元硬币：获得5个子<LineBreak/>
+                        • 10元纸币：获得10个子<LineBreak/>
+                        • 20元纸币：获得20个子<LineBreak/>
+                        • 红包：获得50-100个子<LineBreak/>
+                        • 假币：扣除20个子<LineBreak/>
+                        • 小偷：碰到会被偷走50个子<LineBreak/>
+                        • 陷阱：踩中后5秒内无法收集钱币<LineBreak/>
+                        • 连续收集5个同面额钱币：获得额外5个子奖励<LineBreak/>
+                        • 达成目标分数的150%：获得"金元宝"道具（可抵挡一次障碍）<LineBreak/>
+                        • 每关有60秒倒计时，超时未达标则失败<LineBreak/>
+                        • 每3关会出现一个"银行关卡"，可将当前"子"兑换为双倍分数
+                    </TextBlock>
+                    <Button Content="返回" Width="150" Height="40" Margin="0,20" Click="BackButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 游戏结束界面 -->
+            <Grid x:Name="GameOverPanel" Background="#C0FFFFFF" Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="游戏结束" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock x:Name="FinalScoreText" Text="最终得分: 0" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    <Button Content="重新开始" Width="150" Height="40" Margin="0,10" Click="RestartButton_Click"/>
+                    <Button Content="返回主菜单" Width="150" Height="40" Margin="0,10" Click="MainMenuButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 关卡完成界面 -->
+            <Grid x:Name="LevelCompletePanel" Background="#C0FFFFFF" Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="关卡完成!" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock x:Name="LevelScoreText" Text="得分: 0" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="AchievementsText" Text="" FontSize="18" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+                    <Button Content="下一关" Width="150" Height="40" Margin="0,10" Click="NextLevelButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 银行关卡界面 -->
+            <Grid x:Name="BankLevelPanel" Background="#C0FFFFFF" Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="银行关卡" FontSize="36" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                    <TextBlock Text="恭喜你到达银行关卡!" FontSize="24" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="CurrentScoreText" Text="当前分数: 0" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="存入银行后你的分数将翻倍!" FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,30" Foreground="Green"/>
+                    <Button Content="存入银行" Width="150" Height="40" Margin="0,10" Click="BankDepositButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
